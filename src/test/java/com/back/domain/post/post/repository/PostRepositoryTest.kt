@@ -1,54 +1,50 @@
-package com.back.domain.post.post.repository;
+package com.back.domain.post.post.repository
 
-import com.back.domain.member.member.entity.Member;
-import com.back.domain.member.member.repository.MemberRepository;
-import com.back.domain.post.post.entity.Post;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.transaction.annotation.Transactional;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import com.back.domain.member.member.repository.MemberRepository
+import com.back.domain.post.post.entity.Post
+import org.assertj.core.api.Assertions
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.test.context.ActiveProfiles
+import org.springframework.transaction.annotation.Transactional
 
 @ActiveProfiles("test")
 @SpringBootTest
 @Transactional
-public class PostRepositoryTest {
-    @Autowired
-    private MemberRepository memberRepository;
-    @Autowired
-    private PostRepository postRepository;
-
+class PostRepositoryTest(
+    @Autowired private val memberRepository: MemberRepository,
+    @Autowired private val postRepository: PostRepository
+) {
     @Test
     @DisplayName("2번 글 조회")
-    void t1() {
-        Post post2 = postRepository.findById(2).get();
+    fun t1() {
+        val post2 = postRepository.findById(2).get()
 
-        assertThat(post2.getTitle()).isEqualTo("제목 2");
-        assertThat(post2.getContent()).isEqualTo("내용 2");
+        Assertions.assertThat(post2).isNotNull
+        Assertions.assertThat(post2.title).isEqualTo("제목 2")
+        Assertions.assertThat(post2.content).isEqualTo("내용 2")
     }
 
     @Test
     @DisplayName("글 생성")
-    void t2() {
-        Member memberUser1 = memberRepository.findById(3).get();
-        Post post = new Post(memberUser1, "제목 new", "내용 new");
-        assertThat(post.getId()).isEqualTo(0);
+    fun t2() {
+        val memberUser1 = memberRepository.findById(3).get()
+        var post = Post(memberUser1, "제목 new", "내용 new")
+        Assertions.assertThat(post.id).isNull()
 
-        postRepository.save(post);
+        post = postRepository.save<Post>(post)
 
-        assertThat(post.getId()).isGreaterThan(0);
-        assertThat(post.getTitle()).isEqualTo("제목 new");
-        assertThat(post.getContent()).isEqualTo("내용 new");
+        Assertions.assertThat(post.id).isNotNull()
+        Assertions.assertThat(post.title).isEqualTo("제목 new")
+        Assertions.assertThat(post.content).isEqualTo("내용 new")
     }
 
     @Test
     @DisplayName("글 개수 조회")
-    void t3() {
-        long count = postRepository.count();
-
-        assertThat(count).isEqualTo(2);
+    fun t3() {
+        val count = postRepository.count()
+        Assertions.assertThat(count).isEqualTo(2)
     }
 }
