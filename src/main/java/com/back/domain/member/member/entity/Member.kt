@@ -6,10 +6,13 @@ import jakarta.persistence.Entity
 
 @Entity
 class Member(
-    @Column(unique = true)
-    var username: String?,
+    username: String,
 
-    var password: String?,
+    var password: String,
 
-    var nickname: String?
-) : BaseEntity() 
+    var nickname: String
+) : BaseEntity() {
+    @field:Column(unique = true)
+    var username: String = username
+    protected set
+}

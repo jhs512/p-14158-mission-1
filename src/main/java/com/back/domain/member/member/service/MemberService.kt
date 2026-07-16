@@ -14,9 +14,9 @@ class MemberService(
 
 
     fun join(
-        username: String?,
-        password: String?,
-        nickname: String?
+        username: String,
+        password: String,
+        nickname: String
     ): Member {
         return memberRepository.save(Member(username, password, nickname)
         )
