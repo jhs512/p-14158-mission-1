@@ -1,22 +1,20 @@
-package com.back.domain.member.member.service;
+package com.back.domain.member.member.service
 
-import com.back.domain.member.member.entity.Member;
-import com.back.domain.member.member.repository.MemberRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import com.back.domain.member.member.entity.Member
+import com.back.domain.member.member.repository.MemberRepository
+import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 
 @Service
-@RequiredArgsConstructor
-public class MemberService {
-    private final MemberRepository memberRepository;
+@Transactional(readOnly = true)
+class MemberService(
+    private val memberRepository: MemberRepository
+) {
+    fun count(): Long = memberRepository.count()
 
-    public long count() {
-        return memberRepository.count();
-    }
-
-    public Member join(String username, String password, String nickname) {
-        return memberRepository.save(
-                new Member(username, password, nickname)
-        );
+    @Transactional
+    fun join(username: String, password: String, nickname: String): Member {
+        val member = Member(username, password, nickname)
+        return memberRepository.save(member)
     }
 }
