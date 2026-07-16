@@ -9,11 +9,11 @@ import jakarta.persistence.ManyToOne
 @Entity
 class Post(// Post 가 많고(Many) Member 가 적다(One) // N:1 관계
     // 필드명 : AUTHOR_ID, 설명 : MEMBER 테이블의 ID값이 저장
-    @ManyToOne
-    var author: Member? = null,
+    @field:ManyToOne(optional = false)
+    var author: Member,
 
-    var title: String? = null,
+    var title: String,
 
-    @Column(columnDefinition = "TEXT")
-    var content: String? = null
+    @field:Column(columnDefinition = "TEXT")
+    var content: String
 ) : BaseEntity()

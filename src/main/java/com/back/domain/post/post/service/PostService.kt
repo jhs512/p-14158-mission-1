@@ -16,14 +16,12 @@ class PostService(
 
     fun findById(id: Int): Optional<Post> = postRepository.findById(id)
 
-    fun modify(post: Post, title: String?, content: String?) {
+    fun modify(post: Post, title: String, content: String) {
         post.title = title
         post.content = content
     }
 
-    fun write(author: Member?, title: String?, content: String?): Post {
-        val post = Post(author, title, content)
-        postRepository.save(post)
-        return post
+    fun write(author: Member, title: String, content: String): Post {
+        return postRepository.save(Post(author, title, content))
     }
 }
