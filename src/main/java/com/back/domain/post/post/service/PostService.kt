@@ -1,35 +1,29 @@
-package com.back.domain.post.post.service;
+package com.back.domain.post.post.service
 
-import com.back.domain.member.member.entity.Member;
-import com.back.domain.post.post.entity.Post;
-import com.back.domain.post.post.repository.PostRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-
-import java.util.Optional;
+import com.back.domain.member.member.entity.Member
+import com.back.domain.post.post.entity.Post
+import com.back.domain.post.post.repository.PostRepository
+import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
+import kotlin.jvm.optionals.getOrNull
 
 @Service
-@RequiredArgsConstructor
-public class PostService {
-    private final PostRepository postRepository;
+@Transactional(readOnly = true)
+class PostService(
+    private val postRepository: PostRepository
+) {
+    fun count(): Long = postRepository.count()
 
-    public long count() {
-        return postRepository.count();
+    fun findById(id: Int): Post? = postRepository.findById(id).getOrNull()
+
+    @Transactional
+    fun modify(post: Post, title: String, content: String) {
+        post.modify(title, content)
     }
 
-    public Optional<Post> findById(int id) {
-        return postRepository.findById(id);
-    }
-
-    public void modify(Post post, String title, String content) {
-        post.setTitle(title);
-        post.setContent(content);
-    }
-
-    public Post write(Member author, String title, String content) {
-        Post post = new Post(author, title, content);
-        postRepository.save(post);
-
-        return post;
+    @Transactional
+    fun write(author: Member, title: String, content: String): Post {
+        val post = Post(author, title, content)
+        return postRepository.save(post)
     }
 }
