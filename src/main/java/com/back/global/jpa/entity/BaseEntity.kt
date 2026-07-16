@@ -1,27 +1,20 @@
-package com.back.global.jpa.entity;
+package com.back.global.jpa.entity
 
-import jakarta.persistence.EntityListeners;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.MappedSuperclass;
-import lombok.Getter;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import jakarta.persistence.GeneratedValue
+import jakarta.persistence.GenerationType
+import org.springframework.data.annotation.CreatedDate
+import org.springframework.data.annotation.LastModifiedDate
 
-import java.time.LocalDateTime;
 
-import static jakarta.persistence.GenerationType.IDENTITY;
+@jakarta.persistence.MappedSuperclass // 엔티티의 부모 클래스에는 이걸 달아야 한다.
+abstract class BaseEntity {
+    @jakarta.persistence.Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id = 0
 
-@MappedSuperclass // 엔티티의 부모 클래스에는 이걸 달아야 한다.
-@EntityListeners(AuditingEntityListener.class)
-@Getter
-public abstract class BaseEntity {
-    @Id
-    @GeneratedValue(strategy = IDENTITY)
-    private int id;
     @CreatedDate
-    private LocalDateTime createDate;
+    private val createDate: java.time.LocalDateTime? = null
+
     @LastModifiedDate
-    private LocalDateTime modifyDate;
+    private val modifyDate: java.time.LocalDateTime? = null
 }
