@@ -37,9 +37,11 @@ class PostRepositoryTest(
         val post = Post(memberUser1, "제목 new", "내용 new")
         assertThat(post.id).isEqualTo(0)
 
-        postRepository.save(post)
+        postRepository.saveAndFlush(post)
 
         assertThat(post.id).isGreaterThan(0)
+        assertThat(post.createDate).isNotNull()
+        assertThat(post.modifyDate).isNotNull()
         Assertions.assertThat(post.title).isEqualTo("제목 new")
         Assertions.assertThat(post.content).isEqualTo("내용 new")
     }

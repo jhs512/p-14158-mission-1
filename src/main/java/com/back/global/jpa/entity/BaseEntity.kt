@@ -1,20 +1,26 @@
 package com.back.global.jpa.entity
 
-import jakarta.persistence.GeneratedValue
-import jakarta.persistence.GenerationType
+import jakarta.persistence.*
 import org.springframework.data.annotation.CreatedDate
 import org.springframework.data.annotation.LastModifiedDate
+import org.springframework.data.jpa.domain.support.AuditingEntityListener
 
 
-@jakarta.persistence.MappedSuperclass // 엔티티의 부모 클래스에는 이걸 달아야 한다.
-abstract class BaseEntity {
-    @jakarta.persistence.Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    var id = 0
+@MappedSuperclass // 엔티티의 부모 클래스에는 이걸 달아야 한다.
+@EntityListeners(AuditingEntityListener::class)
+abstract class BaseEntity(
+) {
 
-    @CreatedDate
-    private val createDate: java.time.LocalDateTime? = null
+    @field:Id
+    @field:GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Int = 0
+        protected set
 
-    @LastModifiedDate
-    private val modifyDate: java.time.LocalDateTime? = null
+    @field:CreatedDate
+    lateinit var createDate: java.time.LocalDateTime
+        protected set
+
+    @field:LastModifiedDate
+    lateinit var modifyDate: java.time.LocalDateTime
+        protected set
 }
